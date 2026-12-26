@@ -1,34 +1,67 @@
-# Zero-Shot Multimodal Event Spotting in Soccer Broadcasts
+<h1>Zero-Shot Multimodal Event Spotting in Soccer Broadcasts</h1>
 
-This repository provides the resources accompanying the paper:
+<p>
+  This repository contains the codebase for the paper
+  <strong>
+    <a href="https://arxiv.org/abs/2610.37583">
+      Zero-Shot Multimodal Event Spotting in Soccer Broadcasts
+    </a>
+  </strong>
+  by Sadia Kamal, Mahmudul Hasan, and Tony Braskich.
+</p>
 
-**Zero-Shot Multimodal Event Spotting in Soccer Broadcasts**
+<p>
+  Accepted to the main conference of the
+  <strong>IEEE International Symposium on Multimedia (ISM 2026)</strong>.
+</p>
 
-Sadia Kamal, Mahmudul Hasan, and Tony Braskich.
+<h2>Overview</h2>
 
-## Overview
+<p>
+  This paper investigates zero-shot soccer event spotting in full-length
+  broadcasts using general-purpose multimodal models, without soccer-specific
+  parameter fine-tuning.
+</p>
 
-This work investigates zero-shot soccer event spotting using general-purpose multimodal models without task-specific parameter fine-tuning. Full-length soccer broadcasts are segmented into overlapping clips and represented using sparse visual storyboards together with aligned commentary transcripts.
+<p>
+  The framework divides each match into overlapping clips and represents
+  each clip using a sparse visual storyboard and an aligned commentary
+  transcript. The model identifies events, assigns categories, and predicts
+  their temporal locations. Overlapping predictions are then consolidated
+  to reduce duplicate detections.
+</p>
 
-The evaluation consists of three soccer broadcasts manually annotated for temporal event intervals.
+<p>
+  The paper also examines model families, visual input representations, and
+  prompt optimization. An evidence-grounded excitement-scoring stage ranks
+  detected events and provides natural-language explanations to support
+  highlight selection.
+</p>
 
-## Event Categories
+<h2>Dataset and Event Categories</h2>
 
-The evaluation uses six event categories:
+<p>
+  The evaluation uses <strong>three manually annotated soccer broadcasts</strong>
+  with <strong>130 ground-truth events</strong> across six categories:
+</p>
 
-- Goal
-- Shot
-- Miss
-- Corner
-- Kickoff
-- Yellow Card
+<ul>
+  <li>Goal</li>
+  <li>Shot</li>
+  <li>Miss</li>
+  <li>Corner</li>
+  <li>Kickoff</li>
+  <li>Yellow card</li>
+</ul>
 
-Across the three matches, the dataset contains **130 manually annotated ground-truth events**.
+<p>
+  Annotations mark event categories and their temporal intervals on the
+  original broadcast timeline.
+</p>
 
-## Repository Contents
+<h2>Repository Contents</h2>
 
-```text
-.
+<pre><code>.
 ├── README.md
 ├── video_urls.docx
 ├── annotations/
@@ -37,52 +70,91 @@ Across the three matches, the dataset contains **130 manually annotated ground-t
 │   └── city_vs_united.xlsx
 └── results/
     └── event_taxonomy.csv
-```
+</code></pre>
 
-### `video_urls.csv`
+<ul>
+  <li>
+    <strong><code>video_urls.docx</code>:</strong>
+    Source links for the evaluated broadcasts.
+  </li>
+  <li>
+    <strong><code>annotations/</code>:</strong>
+    Manually created temporal annotations, with one spreadsheet per match.
+  </li>
+  <li>
+    <strong><code>results/event_taxonomy.csv</code>:</strong>
+    The event categories used in the evaluation.
+  </li>
+</ul>
 
-Contains the public source URL for each evaluated soccer broadcast together with the corresponding match identifier and match name.
+<h2>Videos</h2>
 
-### `annotations/`
+<p>
+  The original soccer broadcasts are <strong>not redistributed</strong>
+  in this repository. Refer to <code>video_urls.docx</code> for the public
+  source links. Video availability is controlled by the hosting platform and
+  content owners.
+</p>
 
-Contains the manually created temporal event annotations used for evaluation. Each annotation file corresponds to one full-length match.
+<h2>Evaluation</h2>
 
-The annotations contain event categories and their associated temporal locations or intervals in the original broadcast timeline.
+<p>
+  Predicted event timestamps are compared with manually annotated intervals.
+  A prediction is a true positive when it matches an event of the same
+  category within the interval or the specified temporal tolerance. Each
+  prediction and ground-truth event can be matched at most once. The default
+  tolerance is <strong>±5 seconds</strong>.
+</p>
 
-### `metadata/event_taxonomy.csv`
+<p>
+  Predictions are consolidated before event-level evaluation to reduce
+  duplicate detections from overlapping clips.
+</p>
 
-Defines the six event categories used in the evaluation.
+<p>
+  The paper reports event-level precision, recall, F1, mean average precision,
+  and temporal localization error. On the three-match evaluation, the best
+  configuration achieved <strong>72.0% F1@5s</strong> and outperformed the
+  SoccerNet-trained CALF and NetVLAD++ baselines in a cross-dataset setting.
+  The storyboard representation reduced inference cost by
+  <strong>72%</strong> compared with individual-frame input in the reported
+  comparison.
+</p>
 
-## Videos
+<p>
+  These results are based on three broadcasts. The supervised baselines were
+  evaluated through cross-dataset transfer, so differences in annotation
+  conventions and broadcast characteristics may affect comparisons. See the
+  <a href="https://arxiv.org/abs/2610.37583">paper</a> for the complete
+  protocol, experimental settings, and results.
+</p>
 
-The original soccer broadcast videos are **not redistributed in this repository**.
+<h2>Citation</h2>
 
-Instead, `video_urls.csv` provides links to the publicly available source videos used in the experiments. Availability of external videos is controlled by the original hosting platform and content owners.
+<p>If you use these resources, please cite the arXiv version:</p>
 
-## Evaluation Setting
-
-Predicted event timestamps are evaluated against manually annotated temporal intervals. A prediction is considered temporally matched when it falls within the annotated interval or within the evaluation tolerance defined in the paper.
-
-Predictions are temporally consolidated before final event-level evaluation to remove repeated detections caused by overlapping clips.
-
-Please refer to the paper for the complete evaluation protocol, model configurations, temporal consolidation procedure, and reported metrics.
-
-## Citation
-
-If you use these annotations or resources, please cite:
-
-```bibtex
-@inproceedings{kamal2027zeroshot,
-  title={Zero-Shot Multimodal Event Spotting in Soccer Broadcasts},
-  author={Kamal, Sadia and Hasan, Mahmudul and Braskich, Tony},
-  year={2027}
+<pre><code>@misc{kamal2026zeroshot,
+  title         = {Zero-Shot Multimodal Event Spotting in Soccer Broadcasts},
+  author        = {Kamal, Sadia and Hasan, Mahmudul and Braskich, Tony},
+  year          = {2026},
+  eprint        = {2610.37583},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  doi           = {10.48550/arXiv.2610.37583},
+  url           = {https://arxiv.org/abs/2610.37583}
 }
-```
+</code></pre>
 
-The citation information will be updated after publication.
+<h2>Data Usage</h2>
 
-## License and Data Usage
+<p>
+  The annotations and metadata are provided for research and reproducibility
+  purposes. Copyright in the linked soccer broadcasts remains with the
+  respective content owners; this repository does not redistribute or claim
+  ownership of the original videos.
+</p>
 
-The annotations and metadata in this repository are provided for research and reproducibility purposes.
-
-Copyright for the linked soccer broadcasts remains with the respective content owners. This repository does not redistribute or claim ownership of the original broadcast videos.
+<p>
+  Users are responsible for complying with the source platforms' terms and
+  applicable rights when accessing the broadcasts.
+</p>
